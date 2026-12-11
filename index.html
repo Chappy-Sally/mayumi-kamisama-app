@@ -9,9 +9,14 @@ button:active{transform:scale(.99)}.note{font-size:13px;line-height:1.6;text-ali
 #result{display:none;text-align:center}#result img{width:min(100%,340px);border-radius:20px;display:block;margin:0 auto 14px}
 .name{font-size:30px;font-weight:800}.reading{color:#9a7b61;margin:4px 0 18px}.sec{text-align:left;background:#fff7e8;border-radius:16px;padding:16px;margin-top:12px;line-height:1.8}
 .sec h2{font-size:16px;margin:0 0 6px;color:#c47b92}.reset{background:#d8c6b4;font-size:14px;padding:12px}.err{color:#b84a5a;text-align:center;min-height:1.4em}
+#cover{display:none;text-align:center;background:#fff}
+#cover h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.grid img{width:100%;border-radius:12px;display:block}
 </style></head><body><main>
 <h1>内なる神さま診断</h1><p class="sub">生年月日を入力すると、<br>あなたを守る内なる神さまが分かります。</p>
-<section class="card" id="formCard"><label for="birth">生年月日</label><div class="ymd"><select id="by"></select><span>年</span><select id="bm"></select><span>月</span><select id="bd"></select><span>日</span></div>
+<section class="card" id="cover"><h1>内なる神さま診断</h1><p class="sub">生年月日から、あなたを守る<br>内なる神さまが分かります。</p><div class="grid" id="grid"></div><button id="start">診断をはじめる</button></section>
+<section class="card" id="formCard" style="display:none"><label for="birth">生年月日</label><div class="ymd"><select id="by"></select><span>年</span><select id="bm"></select><span>月</span><select id="bd"></select><span>日</span></div>
 <p class="err" id="err"></p><button id="go">診断する</button>
 <p class="note">診断は1回までです。結果は、このスマホでいつでも見返せます。<br>※1月1日〜2月3日生まれの方は、前の年で判定します。</p></section>
 <section class="card" id="result"><img id="img" alt="神さまのイラスト"><div class="name" id="name"></div><div class="reading" id="reading"></div>
@@ -26,7 +31,12 @@ function show(n){const g=GODS[n];document.getElementById('formCard').style.displ
 document.getElementById('img').src=g.img;document.getElementById('name').textContent=g.name;
 document.getElementById('reading').textContent='（'+g.reading+'）';document.getElementById('nature').textContent=g.nature;
 document.getElementById('talent').textContent=g.talent;document.getElementById('shrine').textContent=g.shrine||'';window.scrollTo(0,0);}
-const store={get(){try{return localStorage.getItem('mayumi_kamisama_result')}catch(e){return null}},set(v){try{localStorage.setItem('mayumi_kamisama_result',v)}catch(e){}},del(){try{localStorage.removeItem('mayumi_kamisama_result')}catch(e){}}};const saved=store.get();if(saved&&GODS[saved])show(saved);
+const store={get(){try{return localStorage.getItem('mayumi_kamisama_result')}catch(e){return null}},set(v){try{localStorage.setItem('mayumi_kamisama_result',v)}catch(e){}},del(){try{localStorage.removeItem('mayumi_kamisama_result')}catch(e){}}};const saved=store.get();
+document.getElementById('grid').innerHTML=Object.values(GODS).map(g=>`<img src="${g.img}" alt="">`).join('');
+const coverEl=document.getElementById('cover');coverEl.style.display='block';
+if(saved&&GODS[saved])document.getElementById('start').textContent='あなたの神さまを見る';
+document.getElementById('start').onclick=()=>{coverEl.style.display='none';
+if(saved&&GODS[saved]){show(saved);}else{document.getElementById('formCard').style.display='block';}};
 const by=document.getElementById('by'),bm=document.getElementById('bm'),bd=document.getElementById('bd');
 by.innerHTML='<option value="">選ぶ</option>'+Array.from({length:97},(_,i)=>`<option>${2026-i}</option>`).join('');
 bm.innerHTML='<option value="">選ぶ</option>'+Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join('');

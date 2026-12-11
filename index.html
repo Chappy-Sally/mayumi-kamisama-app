@@ -10,12 +10,13 @@ button:active{transform:scale(.99)}.note{font-size:13px;line-height:1.6;text-ali
 .name{font-size:30px;font-weight:800}.reading{color:#9a7b61;margin:4px 0 18px}.sec{text-align:left;background:#fff7e8;border-radius:16px;padding:16px;margin-top:12px;line-height:1.8}
 .sec h2{font-size:16px;margin:0 0 6px;color:#c47b92}.reset{background:#d8c6b4;font-size:14px;padding:12px}.err{color:#b84a5a;text-align:center;min-height:1.4em}
 #cover{display:none;text-align:center;background:#fff}
-#cover h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;letter-spacing:.08em}
+.cover-sub{text-align:center;font-size:15px;letter-spacing:.15em;color:#c47b92;margin:6px 0 2px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+#cover h1{margin-top:2px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;letter-spacing:.08em}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
 .grid img{width:100%;border-radius:12px;display:block}
 </style></head><body><main>
 <h1>内なる神さま診断</h1><p class="sub">生年月日を入力すると、<br>あなたを守る内なる神さまが分かります。</p>
-<section class="card" id="cover"><h1>内なる神さま診断</h1><p class="sub">生年月日から、あなたを守る<br>内なる神さまが分かります。</p><div class="grid" id="grid"></div><button id="start">診断をはじめる</button></section>
+<section class="card" id="cover"><p class="cover-sub">あなたに豊かさを呼び込む</p><h1>内なる神さま診断</h1><p class="sub">あなたの内なる神さまに<br>会いにいきましょう</p><div class="grid" id="grid"></div><button id="start">診断をはじめる</button></section>
 <section class="card" id="formCard" style="display:none"><label for="birth">生年月日</label><div class="ymd"><select id="by"></select><span>年</span><select id="bm"></select><span>月</span><select id="bd"></select><span>日</span></div>
 <p class="err" id="err"></p><button id="go">診断する</button>
 <p class="note">診断は1回までです。結果は、このスマホでいつでも見返せます。<br>※1月1日〜2月3日生まれの方は、前の年で判定します。</p></section>
